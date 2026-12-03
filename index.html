@@ -45,19 +45,6 @@ h1 .ac{color:var(--tl)}h1 .ac2{color:var(--bl2)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
 .reveal.on{opacity:1;transform:none}
 
-/* VIDEO */
-.vid-sec{padding:6rem 5vw;background:linear-gradient(180deg,var(--dk),var(--dk2))}
-.vid-wrap{max-width:800px;margin:0 auto;text-align:center}
-.vid-box{margin:2.2rem auto 0;aspect-ratio:16/9;background:rgba(255,255,255,.04);border:1px solid rgba(38,132,255,.2);border-radius:16px;overflow:hidden;box-shadow:0 0 70px rgba(0,184,217,.1);transition:box-shadow .3s}
-.vid-box:hover{box-shadow:0 0 110px rgba(0,184,217,.17)}
-.vid-box iframe{width:100%;height:100%;border:0;display:block}
-.play-btn{width:68px;height:68px;background:var(--bl2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 0 28px rgba(38,132,255,.4)}
-.vid-note{color:rgba(255,255,255,.42);font-size:.85rem;text-align:center}
-.vid-note strong{color:var(--tl2)}
-.upload-lbl{display:inline-flex;align-items:center;gap:.45rem;background:rgba(38,132,255,.13);border:1px dashed rgba(38,132,255,.38);color:var(--bl2);padding:.55rem 1.3rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:500;transition:all .2s;margin-top:.4rem}
-.upload-lbl:hover{background:rgba(38,132,255,.22);border-color:var(--bl2)}
-#vIn{display:none}
-
 /* ABOUT */
 .about-sec{padding:6rem 5vw;background:var(--dk2)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1200px;margin:0 auto}
@@ -141,7 +128,7 @@ footer{background:#040e20;padding:2rem 5vw;display:flex;align-items:center;justi
   .exp-grid{grid-template-columns:1fr 1fr}
   .case-card{flex-direction:column;text-align:center;padding:1.8rem;gap:1.3rem}
   footer{flex-direction:column;gap:1.1rem;text-align:center}
-  .vid-sec,.about-sec,.apps-sec,.exp-sec,.case-sec,.cta-sec{padding:3.5rem 1.4rem}
+  .about-sec,.apps-sec,.exp-sec,.case-sec,.cta-sec{padding:3.5rem 1.4rem}
 }
 @media(max-width:560px){
   h1{font-size:2rem}
@@ -193,16 +180,6 @@ footer{background:#040e20;padding:2rem 5vw;display:flex;align-items:center;justi
 <div class="stat-card"><div class="num">9+</div><div class="lbl" id="stat-label-1">Anos de experiência</div></div>
 <div class="stat-card"><div class="num">50+</div><div class="lbl" id="stat-label-2">Implementações</div></div>
 <div class="stat-card"><div class="num">25+</div><div class="lbl" id="stat-label-3">Clientes enterprise</div></div>
-</div>
-</div>
-</section>
-<section class="vid-sec" id="video">
-<div class="vid-wrap reveal">
-<div class="sec-lbl" id="video-label">Conheça a AppRL</div>
-<h2 class="sec-ttl" id="video-title">Veja quem está por trás dos apps</h2>
-<p class="sec-sub" id="video-sub" style="max-width:520px;margin:0 auto">Uma apresentação rápida do <span class="notranslate">Raphael,</span> desenvolvedor, especialista em <span class="notranslate">Atlassian</span> e fundador da <span class="notranslate">AppRL</span>.</p>
-<div class="vid-box" id="vBox">
-<iframe src="https://www.youtube.com/embed/tA1JwIZNncI" title="AppRL — vídeo de apresentação" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 </div>
 </section>
@@ -299,11 +276,6 @@ const translations = {
     "stat-label-1": "Years Experience",
     "stat-label-2": "Implementations",
     "stat-label-3": "Enterprise Clients",
-    "video-label": "Meet AppRL",
-    "video-title": "See Who's Behind the Apps",
-    "video-sub": 'A quick intro from <span class="notranslate">Raphael,</span> the developer, <span class="notranslate">Atlassian</span> expert, and founder behind <span class="notranslate">AppRL</span>.',
-    "video-note": 'Upload your intro video here<br><strong>Drag &amp; drop or click below</strong>',
-    "video-upload-label": "📎 &nbsp;Add your video",
     "about-card-name": '<span class="notranslate">Raphael Fernandes</span>',
     "about-card-role": '<span class="notranslate">Atlassian</span> Specialist &amp; Founder, <span class="notranslate">AppRL</span>',
     "clients-label": "Notable Clients Served",
@@ -394,11 +366,6 @@ const translations = {
     "stat-label-1": "Anos de experiência",
     "stat-label-2": "Implementações",
     "stat-label-3": "Clientes enterprise",
-    "video-label": "Conheça a AppRL",
-    "video-title": "Veja quem está por trás dos apps",
-    "video-sub": 'Uma apresentação rápida do <span class="notranslate">Raphael,</span> desenvolvedor, especialista em <span class="notranslate">Atlassian</span> e fundador da <span class="notranslate">AppRL</span>.',
-    "video-note": 'Envie seu vídeo de apresentação aqui<br><strong>Arraste e solte ou clique abaixo</strong>',
-    "video-upload-label": "📎 &nbsp;Adicionar vídeo",
     "about-card-name": '<span class="notranslate">Raphael Fernandes</span>',
     "about-card-role": 'Especialista em <span class="notranslate">Atlassian</span> e Fundador da <span class="notranslate">AppRL</span>',
     "clients-label": "Clientes relevantes atendidos",
