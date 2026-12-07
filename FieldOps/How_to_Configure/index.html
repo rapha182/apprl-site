@@ -156,9 +156,23 @@ shown exactly as Jira allows for that person</pre>
 <li><strong>Primary fields:</strong> Summary, Description and Assignee are always shown first.</li>
 <li><strong>Additional fields:</strong> any Jira field, in the order the admin chooses.</li>
 <li><strong>Assets attributes:</strong> which attributes of the Assets objects the technician can see. Attributes that are not chosen never reach the phone.</li>
-<li><strong>Location and GPS:</strong> a <strong>Directions</strong> button that builds the address from Assets attributes (street, number, city, postal code, or latitude and longitude) and opens Google Maps, Waze or Apple Maps.</li>
+<li><strong>Location and GPS:</strong> a <strong>Directions</strong> button that opens Google Maps, Waze or Apple Maps with the address of the place. The address can come from an Assets object or from fields of the ticket itself (see below).</li>
 <li><strong>Visible information:</strong> turn attachments, Forms and comments on or off, and choose whether empty fields are shown.</li>
 </ul>
+<h3>Setting up the Directions button</h3>
+<p>In <strong>Location and GPS</strong>, turn the button on and choose where the address comes from:</p>
+<ul>
+<li><strong>Assets field:</strong> for sites that keep the address in an Assets object (a store, a branch, a parking lot). Pick the Assets field and map each part of the address to an attribute: street, number, complement, neighborhood, city, state, postal code, or latitude and longitude.</li>
+<li><strong>Jira fields:</strong> for sites that do not use Assets, or keep the address in the ticket. Two ways:
+<ul>
+<li><strong>All in one field:</strong> pick the field that has the full address, like "123 Main St, Springfield".</li>
+<li><strong>Split into several fields:</strong> pick the field for each part (street, number, city, postal code and so on), or "Do not use". The minimum is street and city, or only the postal code.</li>
+</ul>
+It works with text, paragraph, select list (cascading too) and number fields, so you can use a field the project already has. No new custom field is needed.</li>
+</ul>
+<p>A postal code alone may lead to an approximate point: in small towns one postal code can cover the whole town. When possible, also use street and number.</p>
+<p>Before saving, use <strong>Test with a ticket</strong>: type a ticket key and the page shows the address exactly as the technician will get it, or tells you that the ticket has no address in the chosen fields.</p>
+<p>The address source is part of the layout, so each project, issue type or request type can use a different one.</p>
 
 <h2>The mobile app</h2>
 <h3>Home and tickets</h3>
@@ -263,9 +277,24 @@ exibidos exatamente como o Jira permite pra aquela pessoa</pre>
 <li><strong>Campos principais:</strong> Resumo, Descrição e Responsável aparecem sempre primeiro.</li>
 <li><strong>Campos adicionais:</strong> qualquer campo do Jira, na ordem que o admin escolher.</li>
 <li><strong>Atributos do Assets:</strong> quais atributos dos objetos do Assets o técnico pode ver. O que não for escolhido nunca chega no celular.</li>
-<li><strong>Localização e GPS:</strong> um botão <strong>Como chegar</strong> que monta o endereço com atributos do Assets (rua, número, cidade, CEP, ou latitude e longitude) e abre o Google Maps, o Waze ou o Apple Maps.</li>
+<li><strong>Localização e GPS:</strong> um botão <strong>Como chegar</strong> que abre o Google Maps, o Waze ou o Apple Maps com o endereço do local. O endereço pode vir de um objeto do Assets ou de campos do próprio chamado (veja abaixo).</li>
 <li><strong>Informações exibidas:</strong> liga ou desliga anexos, Forms e comentários, e escolhe se campos vazios aparecem.</li>
 </ul>
+<h3>Configurando o botão Como chegar</h3>
+<p>Em <strong>Localização e GPS</strong>, ligue o botão e escolha de onde vem o endereço:</p>
+<ul>
+<li><strong>Campo Assets:</strong> pra quem guarda o endereço num objeto do Assets (uma loja, uma filial, uma garagem). Escolha o campo Assets e ligue cada parte do endereço a um atributo: rua, número, complemento, bairro, cidade, UF, CEP, ou latitude e longitude.</li>
+<li><strong>Campos do Jira:</strong> pra quem não usa Assets, ou guarda o endereço no próprio chamado. Dois jeitos:
+<ul>
+<li><strong>Tudo num campo só:</strong> escolha o campo com o endereço completo, como "Rua Abobrinha, 254 - São Paulo".</li>
+<li><strong>Separado em vários campos:</strong> escolha o campo de cada parte (rua, número, cidade, CEP etc.), ou "Não usar". O mínimo é rua e cidade, ou só o CEP.</li>
+</ul>
+Funciona com campos de texto, parágrafo, lista de seleção (inclusive em cascata) e número, então dá pra usar um campo que o projeto já tem. Não precisa criar campo novo.</li>
+</ul>
+<p>Só o CEP pode levar a um ponto aproximado: em cidade pequena, às vezes um CEP cobre a cidade inteira. Se der, use também rua e número.</p>
+<p>Antes de salvar, use <strong>Testar com um chamado</strong>: digite a chave de um chamado e a página mostra o endereço exatamente como o técnico vai receber, ou avisa que o chamado não tem endereço nos campos escolhidos.</p>
+<p>A origem do endereço faz parte do layout, então cada projeto, tipo de issue ou request type pode usar uma diferente.</p>
+
 
 <h2>O app no celular</h2>
 <h3>Início e chamados</h3>
