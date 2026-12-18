@@ -153,14 +153,16 @@ so a scheduled rule can email the approvers</pre>
 <p>The app's settings page has a side menu:</p>
 <ul>
 <li><strong>Overview:</strong> how many people are away now, how many requests are waiting for authorization, approvals delegated in the last 30 days and cover groups in use; who is away now and until when; a setup checklist (OK, To do, Optional) with shortcuts; and the recent activity.</li>
+<li><strong>Reports:</strong> how the app is being used in the last 30, 90, 180 or 365 days. Absences, people and days away; delegated approvals and the average time to authorize; charts of the reasons for absence, absences and delegated approvals per week or month, the projects with the most delegations, who covered the most, absence requests by result and why an approval was not delegated.</li>
 <li><strong>Absences:</strong> see below.</li>
 <li><strong>Absence approvers:</strong> the list of licensed users who can authorize absences, with how many requests are waiting for each one and the email used for notifications. People pick one of these names in the portal.</li>
 <li><strong>Settings:</strong> in blocks, with a save bar at the end.
 <ul>
 <li><strong>General:</strong> turn automatic delegation on or off (absences stay saved when it is off) and decide whether absences need authorization.</li>
 <li><strong>Where the app works:</strong> the service projects (empty means all) and the approver fields used in your workflows. Any user or group field can be chosen, including the JSM Approvers and Approver groups fields.</li>
-<li><strong>Advanced:</strong> keep the absent person next to the substitute instead of replacing them (only for approval steps that need 1 approval: if the step needs everyone, keeping the absent person blocks the approval), and how long to keep the audit log and closed absences: no limit, 6, 12 or 24 months.</li>
+<li><strong>How the substitute is added:</strong> keep the absent person next to the substitute instead of replacing them. Only for approval steps that need 1 approval: if the step needs everyone, keeping the absent person blocks the approval.</li>
 <li><strong>Group approvals:</strong> cover approvals made by a group while one of its members is away. See the section below.</li>
+<li><strong>Data retention:</strong> how long to keep the audit log and closed absences: no limit, 6, 12 or 24 months.</li>
 </ul></li>
 <li><strong>Audit log:</strong> see below.</li>
 </ul>
@@ -169,7 +171,7 @@ so a scheduled rule can email the approvers</pre>
 <h3>Jira settings: Audit log</h3>
 <p>Every absence, authorization, delegation, blocked delegation, group notice, cover group change, approver email change, retention cleanup and settings change, with filters by type (absences, delegations on issues, settings) and by person, and a link to the issue.</p>
 <h3>Retention</h3>
-<p>By default nothing is deleted while the app is installed. When the admin picks a retention period in Settings &gt; Advanced, the hourly job gradually deletes audit log entries and absences that ended, were declined, expired or were cancelled once they are older than that period. Waiting, scheduled and active absences are never deleted, and each cleanup is recorded in the audit log with how much was removed.</p>
+<p>By default nothing is deleted while the app is installed. When the admin picks a retention period in Settings &gt; Data retention, the hourly job gradually deletes audit log entries and absences that ended, were declined, expired or were cancelled once they are older than that period. Waiting, scheduled and active absences are never deleted, and each cleanup is recorded in the audit log with how much was removed.</p>
 <h3>Issue panel</h3>
 <p>On service desk issues, a side panel highlights the latest delegation: who the approval moved from and to, until when the person is away and who authorized the absence. Below it, a timeline shows everything the app did on that issue, including group notices and cover group swaps.</p>
 
@@ -368,14 +370,16 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <p>A página de configurações do app tem um menu lateral:</p>
 <ul>
 <li><strong>Visão geral:</strong> quantas pessoas estão fora agora, quantos pedidos esperam autorização, aprovações delegadas nos últimos 30 dias e grupos de cobertura existindo; quem está fora agora e até quando; um checklist da configuração (OK, Pendente, Opcional) com atalhos; e a atividade recente.</li>
+<li><strong>Relatórios:</strong> como o app está sendo usado nos últimos 30, 90, 180 ou 365 dias. Ausências, pessoas e dias fora; aprovações delegadas e o tempo médio pra autorizar; gráficos dos motivos das ausências, das ausências e das aprovações delegadas por semana ou mês, dos projetos com mais delegações, de quem mais cobriu, dos pedidos de ausência por resultado e de por que uma aprovação não foi delegada.</li>
 <li><strong>Ausências:</strong> veja abaixo.</li>
 <li><strong>Aprovadores de ausência:</strong> a lista de usuários licenciados que podem autorizar ausências, com quantos pedidos estão esperando cada um e o e-mail usado nos avisos. No portal, a pessoa escolhe um desses nomes.</li>
 <li><strong>Configurações:</strong> em blocos, com uma barra de salvar no fim.
 <ul>
 <li><strong>Geral:</strong> liga ou desliga a delegação automática (as ausências continuam salvas quando ela está desligada) e define se as ausências precisam de autorização.</li>
 <li><strong>Onde o app atua:</strong> os projetos de serviço (vazio vale pra todos) e os campos de aprovadores usados nos seus workflows. Dá pra escolher qualquer campo de usuário ou de grupo, inclusive o Approvers e o Approver groups do JSM.</li>
-<li><strong>Avançado:</strong> manter o ausente junto com o substituto, em vez de trocar (só pra etapas de aprovação que pedem 1 aprovação: se a etapa pede todos, manter o ausente trava a aprovação), e por quanto tempo guardar a auditoria e as ausências encerradas: sem limite, 6, 12 ou 24 meses.</li>
+<li><strong>Como o substituto entra:</strong> manter o ausente junto com o substituto, em vez de trocar. Só pra etapas de aprovação que pedem 1 aprovação: se a etapa pede todos, manter o ausente trava a aprovação.</li>
 <li><strong>Aprovação por grupo:</strong> cobre as aprovações feitas por grupo enquanto alguém do grupo está fora. Veja a seção abaixo.</li>
+<li><strong>Retenção de dados:</strong> por quanto tempo guardar a auditoria e as ausências encerradas: sem limite, 6, 12 ou 24 meses.</li>
 </ul></li>
 <li><strong>Auditoria:</strong> veja abaixo.</li>
 </ul>
@@ -384,7 +388,7 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <h3>Configurações do Jira: Auditoria</h3>
 <p>Toda ausência, autorização, delegação, delegação bloqueada, aviso de grupo, mudança de grupo de cobertura, mudança no e-mail de aprovador, limpeza por retenção e mudança de configuração, com filtro por tipo (ausências, delegações nas issues, configurações) e por pessoa, e link pra issue.</p>
 <h3>Retenção</h3>
-<p>Por padrão nada é apagado enquanto o app estiver instalado. Quando o admin escolhe um prazo em Configurações &gt; Avançado, o job de hora em hora apaga aos poucos as linhas da auditoria e as ausências encerradas, recusadas, expiradas ou canceladas que passaram desse prazo. Ausências aguardando, agendadas ou ativas nunca são apagadas, e cada limpeza fica registrada na auditoria com quanto saiu.</p>
+<p>Por padrão nada é apagado enquanto o app estiver instalado. Quando o admin escolhe um prazo em Configurações &gt; Retenção de dados, o job de hora em hora apaga aos poucos as linhas da auditoria e as ausências encerradas, recusadas, expiradas ou canceladas que passaram desse prazo. Ausências aguardando, agendadas ou ativas nunca são apagadas, e cada limpeza fica registrada na auditoria com quanto saiu.</p>
 <h3>Painel na issue</h3>
 <p>Nas issues de projetos de serviço, um painel lateral destaca a delegação mais recente: de quem pra quem a aprovação passou, até quando a pessoa está fora e quem autorizou a ausência. Abaixo, uma linha do tempo mostra tudo o que o app fez naquela issue, inclusive os avisos de grupo e as trocas pelo grupo de cobertura.</p>
 
