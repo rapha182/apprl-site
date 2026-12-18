@@ -133,7 +133,6 @@ so a scheduled rule can email the approvers</pre>
 <li><strong>Open the settings:</strong> in Jira, go to <strong>Settings (gear) &gt; Apps</strong> and click <strong>Approval Delegation</strong> in the side menu. If your site sends Apps to admin.atlassian.com, find Approval Delegation for JSM in the list of apps and click <strong>Configure</strong>. Both open the same screen, and only Jira admins can use it.</li>
 <li><strong>Authorization (optional):</strong> in <strong>Settings &gt; General</strong>, turn on "Absences need authorization" and save. Then add the people in <strong>Absence approvers</strong>, in the side menu. To email them with Automation, also set each approver's email (see below).</li>
 <li><strong>Where the app works:</strong> pick the service projects (empty means all) and the approver fields your workflows use. Add any custom user or group field you use for approvals.</li>
-<li><strong>Default substitute (optional):</strong> used when the chain of substitutes loops or ends with nobody available.</li>
 <li><strong>Group approvals (optional):</strong> turn it on if approval steps use groups where everyone must approve. A site admin has to turn it on.</li>
 <li><strong>Tell people:</strong> absences are added in the customer portal, in the profile menu, under <strong>Out of office</strong>.</li>
 <li><strong>Email the approvers (optional):</strong> create the Automation rule described below.</li>
@@ -154,15 +153,16 @@ so a scheduled rule can email the approvers</pre>
 <p>The app's settings page has a side menu:</p>
 <ul>
 <li><strong>Overview:</strong> how many people are away now, how many requests are waiting for authorization, approvals delegated in the last 30 days and cover groups in use; who is away now and until when; a setup checklist (OK, To do, Optional) with shortcuts; and the recent activity.</li>
+<li><strong>Reports:</strong> how the app is being used in the last 30, 90, 180 or 365 days. Absences, people and days away; delegated approvals and the average time to authorize; charts of the reasons for absence, absences and delegated approvals per week or month, the projects with the most delegations, who covered the most, absence requests by result and why an approval was not delegated.</li>
 <li><strong>Absences:</strong> see below.</li>
 <li><strong>Absence approvers:</strong> the list of licensed users who can authorize absences, with how many requests are waiting for each one and the email used for notifications. People pick one of these names in the portal.</li>
 <li><strong>Settings:</strong> in blocks, with a save bar at the end.
 <ul>
 <li><strong>General:</strong> turn automatic delegation on or off (absences stay saved when it is off) and decide whether absences need authorization.</li>
 <li><strong>Where the app works:</strong> the service projects (empty means all) and the approver fields used in your workflows. Any user or group field can be chosen, including the JSM Approvers and Approver groups fields.</li>
-<li><strong>When delegation is not possible:</strong> a default substitute, used when the chain of substitutes loops or ends with nobody available.</li>
-<li><strong>Advanced:</strong> keep the absent person next to the substitute instead of replacing them (only for approval steps that need 1 approval: if the step needs everyone, keeping the absent person blocks the approval), and how long to keep the audit log and closed absences: no limit, 6, 12 or 24 months.</li>
+<li><strong>How the substitute is added:</strong> keep the absent person next to the substitute instead of replacing them. Only for approval steps that need 1 approval: if the step needs everyone, keeping the absent person blocks the approval.</li>
 <li><strong>Group approvals:</strong> cover approvals made by a group while one of its members is away. See the section below.</li>
+<li><strong>Data retention:</strong> how long to keep the audit log and closed absences: no limit, 6, 12 or 24 months.</li>
 </ul></li>
 <li><strong>Audit log:</strong> see below.</li>
 </ul>
@@ -171,7 +171,7 @@ so a scheduled rule can email the approvers</pre>
 <h3>Jira settings: Audit log</h3>
 <p>Every absence, authorization, delegation, blocked delegation, group notice, cover group change, approver email change, retention cleanup and settings change, with filters by type (absences, delegations on issues, settings) and by person, and a link to the issue.</p>
 <h3>Retention</h3>
-<p>By default nothing is deleted while the app is installed. When the admin picks a retention period in Settings &gt; Advanced, the hourly job gradually deletes audit log entries and absences that ended, were declined, expired or were cancelled once they are older than that period. Waiting, scheduled and active absences are never deleted, and each cleanup is recorded in the audit log with how much was removed.</p>
+<p>By default nothing is deleted while the app is installed. When the admin picks a retention period in Settings &gt; Data retention, the hourly job gradually deletes audit log entries and absences that ended, were declined, expired or were cancelled once they are older than that period. Waiting, scheduled and active absences are never deleted, and each cleanup is recorded in the audit log with how much was removed.</p>
 <h3>Issue panel</h3>
 <p>On service desk issues, a side panel highlights the latest delegation: who the approval moved from and to, until when the person is away and who authorized the absence. Below it, a timeline shows everything the app did on that issue, including group notices and cover group swaps.</p>
 
@@ -179,7 +179,7 @@ so a scheduled rule can email the approvers</pre>
 <ul>
 <li><strong>When it happens:</strong> right when an absence that already started is authorized, every time an issue is created or edited during the absence, and in the hourly job, which also picks up absences that start on a future date.</li>
 <li><strong>Chain:</strong> if A is away and hands off to B, and B is also away and hands off to C, the approval goes to C (up to 5 steps).</li>
-<li><strong>Loop:</strong> if the chain comes back (A to B to A), the admin's default substitute is used.</li>
+<li><strong>Loop:</strong> if the chain comes back (A to B to A), the approval is not handed off and stays with the original approver. The portal warns about this when the absence is saved.</li>
 <li><strong>Segregation of duties:</strong> the substitute is never the requester of the issue. If no valid substitute exists, the approvers are left as they are and the audit log records why.</li>
 <li><strong>User fields:</strong> the absent person is replaced by the substitute (or the substitute is added next to them, if the admin chose so).</li>
 <li><strong>Group fields:</strong> by default the app only adds a notice, because changing a group would affect the whole site. With the Group approvals option on, the group is swapped for a cover group (see below).</li>
@@ -193,7 +193,7 @@ so a scheduled rule can email the approvers</pre>
 <li>Only on the open issues that use the original group, it swaps the original group for the cover group. The original group is never changed, so nobody gains or loses access anywhere else.</li>
 <li>A new group grants no project access and no license. It only serves the approval.</li>
 <li>There is one cover group per original group. If another member of the same group goes away, the app adjusts the members of the same cover group. Changes to the original group, including groups synced from an identity provider such as Active Directory, Entra or Okta, are reflected within an hour.</li>
-<li>The same rules apply: chain of substitutes, default substitute, and the substitute cannot be the requester. An absent member with nobody to cover stays in the cover group, and the approval waits for them, as before.</li>
+<li>The same rules apply: chain of substitutes, and the substitute cannot be the requester. An absent member with nobody to cover stays in the cover group, and the approval waits for them, as before.</li>
 <li>Issues that were swapped keep the cover group until they are done, so no approval already given is lost.</li>
 <li>The hourly job deletes the cover group when nobody in the original group is away and no open issue has used it for two runs in a row.</li>
 </ol>
@@ -350,7 +350,6 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <li><strong>Abrir as configurações:</strong> no Jira, vá em <strong>Configurações (engrenagem) &gt; Apps</strong> e clique em <strong>Approval Delegation</strong> no menu lateral. Se no seu site Apps leva pro admin.atlassian.com, procure o Approval Delegation for JSM na lista de apps e clique em <strong>Configure</strong>. Os dois caminhos abrem a mesma tela, e só admin do Jira consegue usar.</li>
 <li><strong>Autorização (opcional):</strong> em <strong>Configurações &gt; Geral</strong>, ligue "Ausência precisa ser autorizada" e salve. Depois adicione as pessoas em <strong>Aprovadores de ausência</strong>, no menu lateral. Pra avisar eles por e-mail com o Automation, informe também o e-mail de cada aprovador (veja abaixo).</li>
 <li><strong>Onde o app atua:</strong> escolha os projetos de serviço (vazio vale pra todos) e os campos de aprovadores que seus workflows usam. Inclua qualquer campo personalizado de usuário ou de grupo que você use em aprovação.</li>
-<li><strong>Substituto padrão (opcional):</strong> usado quando a cadeia de substitutos dá volta ou termina sem ninguém disponível.</li>
 <li><strong>Aprovação por grupo (opcional):</strong> ligue se as etapas de aprovação usam grupos em que todos precisam aprovar. Quem liga precisa ser admin do site.</li>
 <li><strong>Avisar as pessoas:</strong> a ausência é cadastrada no portal, no menu do perfil, em <strong>Fora do escritório</strong>.</li>
 <li><strong>Avisar os aprovadores por e-mail (opcional):</strong> crie a regra de Automation explicada abaixo.</li>
@@ -371,15 +370,16 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <p>A página de configurações do app tem um menu lateral:</p>
 <ul>
 <li><strong>Visão geral:</strong> quantas pessoas estão fora agora, quantos pedidos esperam autorização, aprovações delegadas nos últimos 30 dias e grupos de cobertura existindo; quem está fora agora e até quando; um checklist da configuração (OK, Pendente, Opcional) com atalhos; e a atividade recente.</li>
+<li><strong>Relatórios:</strong> como o app está sendo usado nos últimos 30, 90, 180 ou 365 dias. Ausências, pessoas e dias fora; aprovações delegadas e o tempo médio pra autorizar; gráficos dos motivos das ausências, das ausências e das aprovações delegadas por semana ou mês, dos projetos com mais delegações, de quem mais cobriu, dos pedidos de ausência por resultado e de por que uma aprovação não foi delegada.</li>
 <li><strong>Ausências:</strong> veja abaixo.</li>
 <li><strong>Aprovadores de ausência:</strong> a lista de usuários licenciados que podem autorizar ausências, com quantos pedidos estão esperando cada um e o e-mail usado nos avisos. No portal, a pessoa escolhe um desses nomes.</li>
 <li><strong>Configurações:</strong> em blocos, com uma barra de salvar no fim.
 <ul>
 <li><strong>Geral:</strong> liga ou desliga a delegação automática (as ausências continuam salvas quando ela está desligada) e define se as ausências precisam de autorização.</li>
 <li><strong>Onde o app atua:</strong> os projetos de serviço (vazio vale pra todos) e os campos de aprovadores usados nos seus workflows. Dá pra escolher qualquer campo de usuário ou de grupo, inclusive o Approvers e o Approver groups do JSM.</li>
-<li><strong>Quando não dá pra delegar:</strong> um substituto padrão, usado quando a cadeia de substitutos dá volta ou termina sem ninguém disponível.</li>
-<li><strong>Avançado:</strong> manter o ausente junto com o substituto, em vez de trocar (só pra etapas de aprovação que pedem 1 aprovação: se a etapa pede todos, manter o ausente trava a aprovação), e por quanto tempo guardar a auditoria e as ausências encerradas: sem limite, 6, 12 ou 24 meses.</li>
+<li><strong>Como o substituto entra:</strong> manter o ausente junto com o substituto, em vez de trocar. Só pra etapas de aprovação que pedem 1 aprovação: se a etapa pede todos, manter o ausente trava a aprovação.</li>
 <li><strong>Aprovação por grupo:</strong> cobre as aprovações feitas por grupo enquanto alguém do grupo está fora. Veja a seção abaixo.</li>
+<li><strong>Retenção de dados:</strong> por quanto tempo guardar a auditoria e as ausências encerradas: sem limite, 6, 12 ou 24 meses.</li>
 </ul></li>
 <li><strong>Auditoria:</strong> veja abaixo.</li>
 </ul>
@@ -388,7 +388,7 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <h3>Configurações do Jira: Auditoria</h3>
 <p>Toda ausência, autorização, delegação, delegação bloqueada, aviso de grupo, mudança de grupo de cobertura, mudança no e-mail de aprovador, limpeza por retenção e mudança de configuração, com filtro por tipo (ausências, delegações nas issues, configurações) e por pessoa, e link pra issue.</p>
 <h3>Retenção</h3>
-<p>Por padrão nada é apagado enquanto o app estiver instalado. Quando o admin escolhe um prazo em Configurações &gt; Avançado, o job de hora em hora apaga aos poucos as linhas da auditoria e as ausências encerradas, recusadas, expiradas ou canceladas que passaram desse prazo. Ausências aguardando, agendadas ou ativas nunca são apagadas, e cada limpeza fica registrada na auditoria com quanto saiu.</p>
+<p>Por padrão nada é apagado enquanto o app estiver instalado. Quando o admin escolhe um prazo em Configurações &gt; Retenção de dados, o job de hora em hora apaga aos poucos as linhas da auditoria e as ausências encerradas, recusadas, expiradas ou canceladas que passaram desse prazo. Ausências aguardando, agendadas ou ativas nunca são apagadas, e cada limpeza fica registrada na auditoria com quanto saiu.</p>
 <h3>Painel na issue</h3>
 <p>Nas issues de projetos de serviço, um painel lateral destaca a delegação mais recente: de quem pra quem a aprovação passou, até quando a pessoa está fora e quem autorizou a ausência. Abaixo, uma linha do tempo mostra tudo o que o app fez naquela issue, inclusive os avisos de grupo e as trocas pelo grupo de cobertura.</p>
 
@@ -396,7 +396,7 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <ul>
 <li><strong>Quando acontece:</strong> na hora em que uma ausência que já começou é autorizada, toda vez que uma issue é criada ou editada durante a ausência, e no job de hora em hora, que também pega as ausências que começam numa data futura.</li>
 <li><strong>Cadeia:</strong> se A está fora e passa pra B, e B também está fora e passa pra C, a aprovação vai pra C (até 5 passos).</li>
-<li><strong>Loop:</strong> se a cadeia volta (A pra B pra A), vale o substituto padrão do admin.</li>
+<li><strong>Loop:</strong> se a cadeia volta (A pra B pra A), a aprovação não é delegada e fica com o aprovador original. O portal avisa isso quando a ausência é salva.</li>
 <li><strong>Segregação de funções:</strong> o substituto nunca é o solicitante da issue. Se não houver substituto válido, os aprovadores ficam como estão e a auditoria registra o motivo.</li>
 <li><strong>Campos de usuário:</strong> o ausente é trocado pelo substituto (ou o substituto entra junto com ele, se o admin escolheu assim).</li>
 <li><strong>Campos de grupo:</strong> por padrão o app só registra um aviso, porque mexer no grupo afetaria o site inteiro. Com a opção Aprovação por grupo ligada, o grupo é trocado por um grupo de cobertura (veja abaixo).</li>
@@ -410,7 +410,7 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <li>Só nas issues abertas que usam o grupo original, ele troca o grupo original pelo grupo de cobertura. O grupo original nunca é alterado, então ninguém ganha nem perde acesso em nenhum outro lugar.</li>
 <li>Um grupo novo não dá acesso a projeto nem consome licença. Ele só serve pra aprovação.</li>
 <li>É um grupo de cobertura por grupo original. Se outra pessoa do mesmo grupo sair, o app ajusta os membros do mesmo grupo de cobertura. Mudanças no grupo original, inclusive grupos sincronizados do provedor de identidade (Active Directory, Entra, Okta), são refletidas em até 1 hora.</li>
-<li>Valem as mesmas regras: cadeia de substitutos, substituto padrão, e o substituto não pode ser o solicitante. Ausente sem ninguém pra cobrir continua no grupo de cobertura, e a aprovação espera por ele, como antes.</li>
+<li>Valem as mesmas regras: cadeia de substitutos, e o substituto não pode ser o solicitante. Ausente sem ninguém pra cobrir continua no grupo de cobertura, e a aprovação espera por ele, como antes.</li>
 <li>As issues trocadas ficam com o grupo de cobertura até terminar, pra não perder aprovação já dada.</li>
 <li>O job de hora em hora apaga o grupo de cobertura quando ninguém do grupo original está fora e nenhuma issue aberta usa ele por duas rodadas seguidas.</li>
 </ol>
