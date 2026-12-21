@@ -165,7 +165,7 @@ so a scheduled rule can email the approvers</pre>
 <li><strong>Overview:</strong> how many people are away now, how many requests are waiting for authorization, approvals delegated in the last 30 days and cover groups in use; who is away now and until when; a setup checklist (OK, To do, Optional) with shortcuts; and the recent activity.</li>
 <li><strong>Reports:</strong> how the app is being used in the last 30, 90, 180 or 365 days. Absences, people and days away; delegated approvals and the average time to authorize; charts of the reasons for absence, absences and delegated approvals per week or month, the projects with the most delegations, who covered the most, absence requests by result and why an approval was not delegated.</li>
 <li><strong>Absences:</strong> see below.</li>
-<li><strong>Absence approvers:</strong> the list of licensed users who can authorize absences, with how many requests are waiting for each one and the email used for notifications. People pick one of these names in the portal.</li>
+<li><strong>Absence approvers:</strong> the list of people who can authorize absences (a Jira user or a portal customer, no Jira license needed), with how many requests are waiting for each one and the email used for notifications. People pick one of these names in the portal. To add many at once, use <strong>Import CSV</strong>: one person per line. The app looks for the email in any column, so a list exported from another tool (name, email and other columns) works as it is. The first email is the Atlassian account; a second email, if there is one, is used for notifications. An accountId also works. The app checks every line first (account found and active, already on the list) and shows the type of each account (Jira user, no Jira license or portal customer) and only adds the people you confirm. Up to 1,000 lines per file; files saved by Excel are read as they are; the file is not kept.</li>
 <li><strong>Settings:</strong> in blocks, with a save bar at the end.
 <ul>
 <li><strong>General:</strong> turn automatic delegation on or off (absences stay saved when it is off) and decide whether absences need authorization.</li>
@@ -177,7 +177,7 @@ so a scheduled rule can email the approvers</pre>
 <li><strong>Audit log:</strong> see below.</li>
 </ul>
 <h3>Jira settings: Absences</h3>
-<p>Every absence registered in the portal, with filters by status (open, waiting, scheduled, active, ended, declined or expired, cancelled, all) and by person. Each absence shows the reason, substitute, who authorizes, when it was added, the request note, the decision with its comment, and the issues already handed to the substitute. A Jira admin can <strong>adjust</strong> dates, substitute, reason and note, or <strong>cancel</strong> an absence that is waiting, scheduled or active. Adjusting does not change the authorization: a waiting request stays waiting and an authorized absence stays authorized. Everything goes to the audit log with the admin's name.</p>
+<p>Every absence registered in the portal, with filters by status (open, waiting, scheduled, active, ended, declined or expired, cancelled, all) and by person. Each absence shows the reason, substitute, who authorizes, when it was added, the request note, the decision with its comment, and the issues already handed to the substitute. A Jira admin can <strong>adjust</strong> dates, substitute, reason and note, or <strong>cancel</strong> an absence that is waiting, scheduled or active. While a request is waiting for authorization, the admin can also change <strong>who authorizes</strong>, picking someone from the absence approvers list (useful when that person left or is away too). Adjusting does not change the authorization: a waiting request stays waiting and an authorized absence stays authorized. Everything goes to the audit log with the admin's name.</p>
 <h3>Jira settings: Audit log</h3>
 <p>Every absence, authorization, delegation, blocked delegation, group notice, cover group change, approver email change, retention cleanup and settings change, with filters by type (absences, delegations on issues, settings) and by person, and a link to the issue.</p>
 <h3>Retention</h3>
@@ -287,7 +287,7 @@ You will get this reminder every day until the request is decided.</pre>
 <table>
 <tr><th>User</th><th>Access</th></tr>
 <tr><td>Anyone with access to the JSM portal (agents and customers)</td><td>Add, edit and cancel their own absences</td></tr>
-<tr><td>People on the absence approvers list (licensed users)</td><td>Approve delegation tab in the portal, for absences that chose them</td></tr>
+<tr><td>People on the absence approvers list (Jira users or portal customers)</td><td>Approve delegation tab in the portal, for absences that chose them</td></tr>
 <tr><td>Jira administrators (Administer Jira)</td><td>Settings, absence approvers list and their emails, Absences tab (adjust and cancel any absence) and audit log</td></tr>
 <tr><td>Site administrators</td><td>Turn on Group approvals (the app creates cover groups on their behalf)</td></tr>
 <tr><td>Agents</td><td>Issue panel, on issues they can already see</td></tr>
@@ -382,7 +382,7 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <li><strong>Visão geral:</strong> quantas pessoas estão fora agora, quantos pedidos esperam autorização, aprovações delegadas nos últimos 30 dias e grupos de cobertura existindo; quem está fora agora e até quando; um checklist da configuração (OK, Pendente, Opcional) com atalhos; e a atividade recente.</li>
 <li><strong>Relatórios:</strong> como o app está sendo usado nos últimos 30, 90, 180 ou 365 dias. Ausências, pessoas e dias fora; aprovações delegadas e o tempo médio pra autorizar; gráficos dos motivos das ausências, das ausências e das aprovações delegadas por semana ou mês, dos projetos com mais delegações, de quem mais cobriu, dos pedidos de ausência por resultado e de por que uma aprovação não foi delegada.</li>
 <li><strong>Ausências:</strong> veja abaixo.</li>
-<li><strong>Aprovadores de ausência:</strong> a lista de usuários licenciados que podem autorizar ausências, com quantos pedidos estão esperando cada um e o e-mail usado nos avisos. No portal, a pessoa escolhe um desses nomes.</li>
+<li><strong>Aprovadores de ausência:</strong> a lista de quem pode autorizar ausências (usuário do Jira ou cliente do portal, não precisa de licença do Jira), com quantos pedidos estão esperando cada um e o e-mail usado nos avisos. No portal, a pessoa escolhe um desses nomes. Pra adicionar vários de uma vez, use <strong>Importar CSV</strong>: uma pessoa por linha. O app procura o e-mail em qualquer coluna, então uma lista exportada de outra ferramenta (nome, e-mail e outras colunas) funciona do jeito que está. O primeiro e-mail é o da conta Atlassian; um segundo e-mail, se tiver, é o dos avisos. Também aceita accountId. O app confere cada linha antes (conta encontrada e ativa, se já está na lista) e mostra o tipo de cada conta (usuário do Jira, sem licença do Jira ou cliente do portal) e só adiciona quem você confirmar. Até 1.000 linhas por arquivo; arquivo salvo pelo Excel é lido do jeito que está; o arquivo não fica guardado.</li>
 <li><strong>Configurações:</strong> em blocos, com uma barra de salvar no fim.
 <ul>
 <li><strong>Geral:</strong> liga ou desliga a delegação automática (as ausências continuam salvas quando ela está desligada) e define se as ausências precisam de autorização.</li>
@@ -394,7 +394,7 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <li><strong>Auditoria:</strong> veja abaixo.</li>
 </ul>
 <h3>Configurações do Jira: Ausências</h3>
-<p>Todas as ausências cadastradas no portal, com filtro por status (em aberto, aguardando, agendadas, ativas, encerradas, recusadas ou expiradas, canceladas, todas) e por pessoa. Cada ausência mostra o motivo, o substituto, quem autoriza, quando foi cadastrada, a observação do pedido, a decisão com o comentário e as issues que já foram pro substituto. Um admin do Jira pode <strong>ajustar</strong> datas, substituto, motivo e observação, ou <strong>cancelar</strong> uma ausência aguardando, agendada ou ativa. O ajuste não muda a autorização: pedido aguardando continua aguardando, e ausência autorizada continua valendo. Tudo vai pra auditoria com o nome do admin.</p>
+<p>Todas as ausências cadastradas no portal, com filtro por status (em aberto, aguardando, agendadas, ativas, encerradas, recusadas ou expiradas, canceladas, todas) e por pessoa. Cada ausência mostra o motivo, o substituto, quem autoriza, quando foi cadastrada, a observação do pedido, a decisão com o comentário e as issues que já foram pro substituto. Um admin do Jira pode <strong>ajustar</strong> datas, substituto, motivo e observação, ou <strong>cancelar</strong> uma ausência aguardando, agendada ou ativa. Enquanto o pedido espera autorização, o admin também pode trocar <strong>quem autoriza</strong>, escolhendo alguém da lista de aprovadores de ausência (útil quando essa pessoa saiu da empresa ou também está fora). O ajuste não muda a autorização: pedido aguardando continua aguardando, e ausência autorizada continua valendo. Tudo vai pra auditoria com o nome do admin.</p>
 <h3>Configurações do Jira: Auditoria</h3>
 <p>Toda ausência, autorização, delegação, delegação bloqueada, aviso de grupo, mudança de grupo de cobertura, mudança no e-mail de aprovador, limpeza por retenção e mudança de configuração, com filtro por tipo (ausências, delegações nas issues, configurações) e por pessoa, e link pra issue.</p>
 <h3>Retenção</h3>
@@ -504,7 +504,7 @@ Enquanto o pedido não for decidido, você vai receber este lembrete todos os di
 <table>
 <tr><th>Usuário</th><th>Acesso</th></tr>
 <tr><td>Quem acessa o portal do JSM (agentes e clientes)</td><td>Cadastrar, editar e cancelar as próprias ausências</td></tr>
-<tr><td>Quem está na lista de aprovadores de ausência (usuários licenciados)</td><td>Aba Aprovar delegação no portal, para as ausências que escolheram essa pessoa</td></tr>
+<tr><td>Quem está na lista de aprovadores de ausência (usuários do Jira ou clientes do portal)</td><td>Aba Aprovar delegação no portal, para as ausências que escolheram essa pessoa</td></tr>
 <tr><td>Administradores do Jira (Administer Jira)</td><td>Configurações, lista de aprovadores de ausência e os e-mails deles, aba Ausências (ajustar e cancelar qualquer ausência) e auditoria</td></tr>
 <tr><td>Administradores do site</td><td>Ligar a Aprovação por grupo (o app cria os grupos de cobertura em nome deles)</td></tr>
 <tr><td>Agentes</td><td>Painel na issue, nas issues que eles já conseguem ver</td></tr>
