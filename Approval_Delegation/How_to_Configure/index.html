@@ -234,8 +234,14 @@ so a scheduled rule can email the approvers</pre>
 <li>In Jira, go to <strong>Settings (gear) &gt; System &gt; Global automation</strong> and click <strong>Create rule</strong>.</li>
 <li><strong>Trigger:</strong> choose <strong>Scheduled</strong>. Pick a time once a day (for example every day at 9 AM) or, for twice a day on weekdays, use the cron expression <code>0 0 9,14 ? * MON-FRI</code>. Leave the JQL option unticked: the rule does not need an issue.</li>
 <li><strong>Action:</strong> click <strong>+ &gt; THEN: Add an action</strong>, search for <strong>Pending absence requests</strong> (it is under Other apps) and add <strong>Pending absence requests (Approval Delegation)</strong>. There is nothing to configure: click <strong>Next</strong>.</li>
-<li><strong>Condition:</strong> click <strong>+ &gt; IF: Add a condition &gt; Smart values condition</strong>. First value <code>{{fetchedJiraAbsences.count}}</code>, condition <strong>greater than</strong>, second value <code>0</code>. This way the rule stops when nothing is waiting.</li>
-<li><strong>Branch:</strong> click <strong>+ &gt; FOR EACH: Branch rule / related work items &gt; Advanced branching</strong>. Smart value <code>{{fetchedJiraAbsences.approverEmails.split(",")}}</code> and variable name <code>approver</code>. The branch runs once for each approver with requests waiting and an email set.</li>
+<li><strong>Variables:</strong> right after the action, click <strong>+ &gt; THEN: Add an action &gt; Create variable</strong> twice:
+<ul>
+<li>Variable name <code>pendingCount</code>, smart value <code>{{fetchedJiraAbsences.count}}</code>.</li>
+<li>Variable name <code>approverEmailList</code>, smart value <code>{{fetchedJiraAbsences.approverEmails}}</code>.</li>
+</ul>
+The Smart values condition does not read the action's values directly (they come back empty there), so the next steps use these variables.</li>
+<li><strong>Condition:</strong> click <strong>+ &gt; IF: Add a condition &gt; Smart values condition</strong>. First value <code>{{pendingCount}}</code>, condition <strong>greater than</strong>, second value <code>0</code>. This way the rule stops when nothing is waiting. Check the two braces on each side: with one missing, the condition compares the text itself and always passes.</li>
+<li><strong>Branch:</strong> click <strong>+ &gt; FOR EACH: Branch rule / related work items &gt; Advanced branching</strong>. Smart value <code>{{approverEmailList.split(",")}}</code> and variable name <code>approver</code>. The branch runs once for each approver with requests waiting and an email set.</li>
 <li><strong>Email, inside the branch:</strong> click the <strong>+</strong> inside the branch, choose <strong>Send customized email</strong> and fill in:
 <ul>
 <li><strong>Email name:</strong> any name, for example "Notify absence approver".</li>
@@ -451,8 +457,14 @@ pra uma regra agendada mandar e-mail pros aprovadores</pre>
 <li>No Jira, abra <strong>Configurações (engrenagem) &gt; Sistema &gt; Automação global</strong> e clique em <strong>Criar regra</strong>.</li>
 <li><strong>Gatilho:</strong> escolha <strong>Scheduled</strong>. Defina um horário 1 vez por dia (por exemplo todo dia às 9h) ou, pra 2 vezes por dia nos dias úteis, use a expressão cron <code>0 0 9,14 ? * MON-FRI</code>. Deixe a opção de JQL desmarcada: a regra não precisa de issue.</li>
 <li><strong>Ação:</strong> clique em <strong>+ &gt; THEN: Add an action</strong>, procure por <strong>Pending absence requests</strong> (fica em Other apps) e adicione a <strong>Pending absence requests (Approval Delegation)</strong>. Não tem nada pra configurar: clique em <strong>Next</strong>.</li>
-<li><strong>Condição:</strong> clique em <strong>+ &gt; IF: Add a condition &gt; Smart values condition</strong>. Primeiro valor <code>{{fetchedJiraAbsences.count}}</code>, condição <strong>greater than</strong>, segundo valor <code>0</code>. Assim a regra para quando não tem nada esperando.</li>
-<li><strong>Ramo:</strong> clique em <strong>+ &gt; FOR EACH: Branch rule / related work items &gt; Advanced branching</strong>. Smart value <code>{{fetchedJiraAbsences.approverEmails.split(",")}}</code> e nome de variável <code>aprovador</code>. O ramo roda uma vez pra cada aprovador que tem pedido esperando e e-mail informado.</li>
+<li><strong>Variáveis:</strong> logo depois da ação, clique duas vezes em <strong>+ &gt; THEN: Add an action &gt; Create variable</strong>:
+<ul>
+<li>Nome da variável <code>qtdPedidos</code>, smart value <code>{{fetchedJiraAbsences.count}}</code>.</li>
+<li>Nome da variável <code>emailsAprovadores</code>, smart value <code>{{fetchedJiraAbsences.approverEmails}}</code>.</li>
+</ul>
+A Smart values condition não lê os valores da ação direto (eles chegam vazios nela), por isso os próximos passos usam essas variáveis.</li>
+<li><strong>Condição:</strong> clique em <strong>+ &gt; IF: Add a condition &gt; Smart values condition</strong>. Primeiro valor <code>{{qtdPedidos}}</code>, condição <strong>greater than</strong>, segundo valor <code>0</code>. Assim a regra para quando não tem nada esperando. Confira as duas chaves de cada lado: se faltar uma, a condição compara o próprio texto e passa sempre.</li>
+<li><strong>Ramo:</strong> clique em <strong>+ &gt; FOR EACH: Branch rule / related work items &gt; Advanced branching</strong>. Smart value <code>{{emailsAprovadores.split(",")}}</code> e nome de variável <code>aprovador</code>. O ramo roda uma vez pra cada aprovador que tem pedido esperando e e-mail informado.</li>
 <li><strong>E-mail, dentro do ramo:</strong> clique no <strong>+</strong> de dentro do ramo, escolha <strong>Send customized email</strong> e preencha:
 <ul>
 <li><strong>Email name:</strong> qualquer nome, por exemplo "Avisa aprovador de ausência".</li>
